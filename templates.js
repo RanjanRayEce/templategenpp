@@ -783,7 +783,7 @@ const TEMPLATES = [
     return join([
       plainLine('Namaste,'),
       plainLine(''),
-      plainLine(`${val(v.senderName,'Akashdip')} this side from ${brand}.`),
+      plainLine(`${val(v.senderName,'Ranjan')} this side from ${brand}.`),
       plainLine(''),
       plainLine('From Training & installation team.'),
       plainLine(''),
