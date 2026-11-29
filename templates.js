@@ -568,9 +568,9 @@ const TEMPLATES = [
   ],
   generate(v){
     const modeText = val(v.trainingMode,'Physical/Virtual/Out of station');
-    const L = idLabels(v.userType);
     const featuresPlain = confirmationBlock(v.confirmationTemplate, v['checklist_' + v.confirmationTemplate]);
     const featuresHtml = confirmationTableHtml(v.confirmationTemplate, v['checklist_' + v.confirmationTemplate]);
+    const L = idLabels(v.userType);
 
     return join([
       plainLine('Dear Customer,'),
@@ -580,8 +580,8 @@ const TEMPLATES = [
       plainLine(`Thank you for your time. This email confirms that the ${modeText} training session has been successfully conducted and the ticket is now closed.`),
       plainLine(''),
       fieldLine('Date', fmtDate(v.date)),
-      fieldLine('Restaurant ID / ORG ID', val(v.restaurantId)),
-      fieldLine('Restaurant Name/Business Name', val(v.restaurantName)),
+      fieldLine(L.id, val(v.restaurantId)),
+      fieldLine(L.name, val(v.restaurantName)),
       fieldLine('User Type', val(v.userType)),
       fieldLine('Name of Trainee', val(v.traineeName)),
       fieldLine('Contact of Trainee', val(v.traineeContact)),
