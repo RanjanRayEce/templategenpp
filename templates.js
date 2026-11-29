@@ -556,7 +556,7 @@ const TEMPLATES = [
         'Touch POSS','Local-POS','Local POSS + Growth','Local POSS + Scale','Other','NA']},
     {id:'subProductPayroll', label:'Sub-product (Payroll)', type:'select',
       showIf:v => v.product === 'Payroll',
-      options:['Attendo-DS','Attendo-Face','Attendo-Regular','Attendo-Cavli']},
+            options:['Payroll Pro','Payroll Face','Payroll Basic','Payroll Cavli']},
     {id:'startTime', label:'Training start time', type:'time'},
     {id:'endTime', label:'Training end time', type:'time'},
     {id:'trainingStatus', label:'Training status', type:'radio', options:['Completed','Incomplete'], default:'Completed'},
