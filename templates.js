@@ -18,10 +18,12 @@ function fmtDate(iso){
   return `${d}/${m}/${y}`;
 }
 function fmtTime(t){
-  // 24-hour HH:MM output (no AM/PM) to avoid AM/PM mix-ups
+  // Input is 24-hour (HH:MM); output is 12-hour with AM/PM
   if(!t) return '--:--';
   const [h,m] = t.split(':').map(Number);
-  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  const suffix = h >= 12 ? 'PM' : 'AM';
+  const h12 = (h % 12 === 0) ? 12 : (h % 12);
+  return `${String(h12).padStart(2,'0')}:${String(m).padStart(2,'0')} ${suffix}`;
 }
 function val(v, fallback){
   return (v === undefined || v === null || v === '') ? (fallback ?? '____________') : v;
