@@ -749,7 +749,7 @@ const TEMPLATES = [
   stamp:'WHATSAPP', stampColor:'teal',
   interactive:true,
   fields:[
-    {id:'senderName', label:'Your name', type:'text', default:'Akashdip'},
+    {id:'senderName', label:'Your name', type:'text', default:'Ranjan'},
     {id:'product', label:'Product', type:'select',
       options:['Attendo-Regular','Attendo-Face','Attendo-DS','POSS','Invoice','WCD','TASK','Reservation Manager','Petpooja EDC']},
     {id:'orgName', label:'Restaurant / organization name', type:'text'},
