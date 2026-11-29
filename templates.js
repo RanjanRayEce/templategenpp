@@ -26,7 +26,13 @@ function fmtTime(t){
 function val(v, fallback){
   return (v === undefined || v === null || v === '') ? (fallback ?? '____________') : v;
 }
-
+// Picks ID/Name labels based on User Type
+function idLabels(userType){
+  const t = String(userType || '');
+  if(t.startsWith('PPU')) return { id:'Restaurant ID', name:'Restaurant Name' };
+  if(t.startsWith('NPU')) return { id:'Org ID', name:'Org Name' };
+  return { id:'Restaurant ID / ORG ID', name:'Restaurant Name/Business Name' };
+}
 // --- formatted line builders ---
 function seg(text, opts){ return Object.assign({text}, opts||{}); }
 function plainLine(text){ return [seg(text)]; }
@@ -494,8 +500,8 @@ const TEMPLATES = [
       plainLine(''),
       fieldLine('Date of Setup', fmtDate(v.setupDate)),
       fieldLine(L.id, val(v.restaurantId)),
-      fieldLine(L.name, val(v.restaurantName)),,
-      fieldLine('User Type', val(v.userType)),
+      fieldLine(L.name, val(v.restaurantName)),
+         fieldLine('User Type', val(v.userType)),
       fieldLine('Name of Trainee', val(v.traineeName)),
       fieldLine('Contact of Trainee', val(v.traineeContact)),
       fieldLine('Training Type', 'New'),
