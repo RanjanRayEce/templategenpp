@@ -484,6 +484,7 @@ const TEMPLATES = [
       showIf:v => v.setupStatus === 'Incomplete'}
   ],
   generate(v){
+    const L = idLabels(v.userType);
     return join([
       plainLine('Dear Customer,'),
       plainLine(''),
