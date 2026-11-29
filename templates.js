@@ -492,8 +492,8 @@ const TEMPLATES = [
       plainLine('Thank you for your time. This email confirms that the parallel setup has been successfully conducted.'),
       plainLine(''),
       fieldLine('Date of Setup', fmtDate(v.setupDate)),
-      fieldLine('Restaurant ID / ORG ID', val(v.restaurantId)),
-      fieldLine('Restaurant Name/Business Name', val(v.restaurantName)),
+      fieldLine(L.id, val(v.restaurantId)),
+      fieldLine(L.name, val(v.restaurantName)),,
       fieldLine('User Type', val(v.userType)),
       fieldLine('Name of Trainee', val(v.traineeName)),
       fieldLine('Contact of Trainee', val(v.traineeContact)),
@@ -568,6 +568,7 @@ const TEMPLATES = [
   ],
   generate(v){
     const modeText = val(v.trainingMode,'Physical/Virtual/Out of station');
+    const L = idLabels(v.userType);
     const featuresPlain = confirmationBlock(v.confirmationTemplate, v['checklist_' + v.confirmationTemplate]);
     const featuresHtml = confirmationTableHtml(v.confirmationTemplate, v['checklist_' + v.confirmationTemplate]);
 
