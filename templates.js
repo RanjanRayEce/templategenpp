@@ -481,7 +481,7 @@ const TEMPLATES = [
     {id:'traineeName', label:'Name of trainee', type:'text'},
     {id:'traineeContact', label:'Contact of trainee', type:'text'},
     {id:'trainingMode', label:'Training mode', type:'select', options:['Virtual','Physical','Out of station'], default:'Virtual'},
-    {id:'product', label:'Product', type:'select', options:['POS','Payroll','PP Invoice','Other']},
+    {id:'product', label:'Product', type:'select', options:['POS','PP Invoice','Other']},,
     {id:'subProduct', label:'Sub-product', type:'select',
       options:['POS Basic','POS+Growth','POS+Scale','Local POS Basic','Other','NA']},
     {id:'startTime', label:'Training start time', type:'time'},
