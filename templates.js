@@ -35,6 +35,13 @@ function idLabels(userType){
   if(t.startsWith('NPU')) return { id:'Org ID', name:'Org Name' };
   return { id:'Restaurant ID / ORG ID', name:'Restaurant Name/Business Name' };
 }
+// Returns the product chosen for the current User Type
+function prod(v){
+  const t = String(v.userType || '');
+  if(t.startsWith('PPU')) return v.productPPU;
+  if(t.startsWith('NPU')) return v.productNPU;
+  return undefined;
+}
 // --- formatted line builders ---
 function seg(text, opts){ return Object.assign({text}, opts||{}); }
 function plainLine(text){ return [seg(text)]; }
@@ -548,8 +555,13 @@ const TEMPLATES = [
     {id:'retrainingReason', label:'Retraining / support issue reason', type:'textarea',
       showIf:v => v.trainingType === 'Retraining' || v.trainingType === 'Support Issue'},
     {id:'trainingMode', label:'Training mode', type:'select', options:['Physical','Virtual','Out of station']},
-    {id:'product', label:'Product', type:'select',
-      options:['POSS','Payroll','PP Invoice (Retail)','Reservation Manager','Purchase','Kharcha Pay','TASKS','STEPS','Other']},
+    {id:'productPPU', label:'Product', type:'select',
+      showIf:v => String(v.userType || '').startsWith('PPU'),
+      options:['POS','Task','Marketplace','Petpooja Task','Petpooja Purchase','Petpooja Pay','Petpooja Go','Reservation Manager','Kharcha Pay' ,'Steps', 'Others']},
+    {id:'productNPU', label:'Product', type:'select',
+      showIf:v => String(v.userType || '').startsWith('NPU'),
+      options:['Payroll','Invoice (Retail)','Task']},
+     
     {id:'subProduct', label:'Sub-product', type:'select',
       showIf:v => v.product !== 'Payroll',
       options:['POS Basic','POS+Growth','POS+Scale','POSS+MP','Android POSS','Android POSS Lite',
