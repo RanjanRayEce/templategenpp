@@ -610,6 +610,7 @@ const TEMPLATES = [
   ],
   generate(v){
     const modeText = val(v.trainingMode,'Physical/Virtual/Out of station');
+    const product = prod(v);
     const sub = subProd(v);
     const featuresPlain = confirmationBlock(v.confirmationTemplate, v['checklist_' + v.confirmationTemplate]);
     const featuresHtml = confirmationTableHtml(v.confirmationTemplate, v['checklist_' + v.confirmationTemplate]);
@@ -632,9 +633,9 @@ const TEMPLATES = [
       fieldLine('Training Type', (v.trainingType === 'Other' && v.otherTrainingType)
         ? `Other — ${v.otherTrainingType}` : val(v.trainingType,'New')),
       line((v.trainingType === 'Retraining' || v.trainingType === 'Support Issue') && v.retrainingReason,
-        fieldLine('Retraining Reason', v.retrainingReason)),
+      fieldLine('Retraining Reason', v.retrainingReason)),
       fieldLine('Training Mode', modeText),
-      fieldLine('Product', val(v.product)),
+      fieldLine('Product', val(product)),
       line(sub !== null, fieldLine('Sub-product', val(sub))),
       fieldLine('Training Start Time', fmtTime(v.startTime)),
       fieldLine('Training End Time', fmtTime(v.endTime)),
