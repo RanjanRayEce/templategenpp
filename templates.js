@@ -42,6 +42,16 @@ function prod(v){
   if(t.startsWith('NPU')) return v.productNPU;
   return undefined;
 }
+// Returns the sub-product for the chosen product (null = this product has none)
+function subProd(v){
+  switch(prod(v)){
+    case 'POS': return v.subProductPOS || '';
+    case 'Marketplace': return v.subProductMarketplace || '';
+    case 'Invoice (Retail)': return v.subProductInvoice || '';
+    case 'Payroll': return v.subProductPayroll || '';
+    default: return null;
+  }
+}
 // --- formatted line builders ---
 function seg(text, opts){ return Object.assign({text}, opts||{}); }
 function plainLine(text){ return [seg(text)]; }
@@ -562,13 +572,24 @@ const TEMPLATES = [
       showIf:v => String(v.userType || '').startsWith('NPU'),
       options:['Payroll','Invoice (Retail)','Task']},
      
-    {id:'subProduct', label:'Sub-product', type:'select',
-      showIf:v => v.product !== 'Payroll',
-      options:['POS Basic','POS+Growth','POS+Scale','POSS+MP','Android POSS','Android POSS Lite',
-        'Touch POSS','Local-POS','Local POSS + Growth','Local POSS + Scale','Other','NA']},
+     {id:'subProductPOS', label:'Sub-product (POS)', type:'select',
+      showIf:v => prod(v) === 'POS',
+      options:['POS Basic','POS + MP Service','POS + Growth','POS + Scale','Local POS Basic',
+        'Local POS + MP Service','Local POS + Growth','Local POS + Scale','Android POS',
+        'Android POS Lite','Android POS/Lite + Printer']},
+    {id:'subProductMarketplace', label:'Sub-product (Marketplace)', type:'select',
+      showIf:v => prod(v) === 'Marketplace',
+      options:['Captain Application','Petpooja Scan & Order','Table Reservation Manager',
+        'Petpooja Task','Petpooja Purchase','Kitchen Display System','Feedback Management',
+        'Link Based Feedback Service','QR Code Based Feedback','Petpooja Loyalty',
+        'Petpooja Virtual Wallet','Online Order Reconciliation','Waiter Calling Device',
+        'Smart Stock Manager','Dynamic Report','Digital Display']},
+    {id:'subProductInvoice', label:'Sub-product (Invoice)', type:'select',
+      showIf:v => prod(v) === 'Invoice (Retail)',
+      options:['Invoice Basic','Invoice Advance']},
     {id:'subProductPayroll', label:'Sub-product (Payroll)', type:'select',
-      showIf:v => v.product === 'Payroll',
-            options:['Payroll Pro','Payroll Face','Payroll Basic','Payroll Cavli']},
+      showIf:v => prod(v) === 'Payroll',
+      options:['Payroll Basic','Payroll Pro','Payroll Face','Payroll Cavli']},
     {id:'startTime', label:'Training start time', type:'time'},
     {id:'endTime', label:'Training end time', type:'time'},
     {id:'trainingStatus', label:'Training status', type:'radio', options:['Completed','Incomplete'], default:'Completed'},
@@ -589,6 +610,7 @@ const TEMPLATES = [
   ],
   generate(v){
     const modeText = val(v.trainingMode,'Physical/Virtual/Out of station');
+    const sub = subProd(v);
     const featuresPlain = confirmationBlock(v.confirmationTemplate, v['checklist_' + v.confirmationTemplate]);
     const featuresHtml = confirmationTableHtml(v.confirmationTemplate, v['checklist_' + v.confirmationTemplate]);
     const L = idLabels(v.userType);
@@ -613,7 +635,7 @@ const TEMPLATES = [
         fieldLine('Retraining Reason', v.retrainingReason)),
       fieldLine('Training Mode', modeText),
       fieldLine('Product', val(v.product)),
-      fieldLine('Sub-product', val(v.product === 'Payroll' ? v.subProductPayroll : v.subProduct)),
+      line(sub !== null, fieldLine('Sub-product', val(sub))),
       fieldLine('Training Start Time', fmtTime(v.startTime)),
       fieldLine('Training End Time', fmtTime(v.endTime)),
       fieldLine('Training Status', val(v.trainingStatus,'Completed')),
