@@ -17,7 +17,7 @@
   const clock = document.getElementById('clock');
   const mandatoryHint = document.getElementById('mandatoryHint');
 
-  let state = {   // --- saved form data 
+    let state = { templateId: ALL_TEMPLATES[0].id, values: {} };
 
   // --- saved form data (per template, in this browser only) ---
   const STORE_PREFIX = 'tplgen.v1.';
