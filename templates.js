@@ -897,10 +897,15 @@ const REQUIRED_FIELDS = {
        'product','subProduct','startTime','endTime'],
   t6: ['date','restaurantId','restaurantName','userType','traineeName','traineeContact',
        'trainingType','otherTrainingType','retrainingReason','trainingMode','ticketReceivedFrom',
-       'product','subProduct','subProductPayroll','confirmationTemplate','startTime','endTime',
+       'productPPU','productNPU','subProductPOS','subProductMarketplace','subProductInvoice',
+       'subProductPayroll','confirmationTemplate','startTime','endTime',
        'trainingStatus','ownerDashboard','aiAgent','attendedBy'],
   t9: ['trainingDate','startTime','completedTime']
 };
+TEMPLATES.forEach(t => (REQUIRED_FIELDS[t.id] || []).forEach(id => {
+  const f = t.fields.find(x => x.id === id);
+  if(f) f.required = true;
+}));
 // Every dropdown / radio / checkbox-group is mandatory unless its label says "optional"
 TEMPLATES.forEach(t => t.fields.forEach(f => {
   if(['select','radio','checkboxGroup'].includes(f.type) && !/optional/i.test(f.label || '')){
