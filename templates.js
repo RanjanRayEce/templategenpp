@@ -542,12 +542,6 @@ const TEMPLATES = [
 // ---------------------------------------------------------
 {
   id:'t6',
-     t6: ['date','restaurantId','restaurantName','userType','traineeName','traineeContact',
-       'trainingType','otherTrainingType','retrainingReason','trainingMode','ticketReceivedFrom',
-       'productPPU','productNPU','subProductPOS','subProductMarketplace','subProductInvoice',
-       'subProductPayroll','confirmationTemplate','startTime','endTime',
-       'trainingStatus','ownerDashboard','aiAgent','attendedBy'],
-   
   number:6,
   title:'Training Completed',
   category:'Training Completed',
