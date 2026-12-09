@@ -78,8 +78,10 @@
   }
 
   function renderMeta(tpl){
-    templateMeta.innerHTML = `<b>When to use:</b> ${tpl.whenToUse}<br><b>Audience:</b> ${tpl.audience}`;
-  }
+    templateMeta.innerHTML =
+      `<b>Selected: Template ${tpl.number} — ${tpl.title}</b><br>` +
+      `<b>When to use:</b> ${tpl.whenToUse}<br><b>Audience:</b> ${tpl.audience}`;
+    }
 
   function isVisible(field, values){
     return typeof field.showIf !== 'function' || field.showIf(values);
