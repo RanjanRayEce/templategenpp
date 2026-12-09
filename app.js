@@ -17,7 +17,9 @@
   const clock = document.getElementById('clock');
   const mandatoryHint = document.getElementById('mandatoryHint');
 
-  let state = {   // --- saved form data (per template, in this browser only) ---
+  let state = {   // --- saved form data 
+
+  // --- saved form data (per template, in this browser only) ---
   const STORE_PREFIX = 'tplgen.v1.';
   function saveValues(){
     try{ localStorage.setItem(STORE_PREFIX + state.templateId, JSON.stringify(state.values)); }catch(e){}
@@ -36,7 +38,8 @@
       const id = localStorage.getItem(STORE_PREFIX + 'last');
       return ALL_TEMPLATES.some(x => x.id === id) ? id : null;
     }catch(e){ return null; }
-  }  templateId: ALL_TEMPLATES[0].id, values: {} };
+  }
+
 
   function contrastTextColorJs(hex){
     const h = (hex || '#FFFFFF').replace('#','');
