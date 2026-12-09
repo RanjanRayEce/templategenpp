@@ -503,7 +503,6 @@
       mandatoryHint.className = 'mandatory-hint ok';
     }
   }
-  
   function selectTemplate(id, fresh){
     state.templateId = id;
     const tpl = currentTemplate();
@@ -520,6 +519,7 @@
     renderPreview();
     }
 
+  
   function copyToClipboard(){
     if(missingRequired().length) return;
     const plainText = previewBody.dataset.plain || previewBody.textContent;
@@ -599,7 +599,7 @@
       window.location.href = url;
     }
   }
-  templatePicker.addEventListener('change', e => selectTemplate(e.target.value));
+templatePicker.addEventListener('change', e => selectTemplate(e.target.value));
   copyBtn.addEventListener('click', copyToClipboard);
   resetBtn.addEventListener('click', () => {
     if(!confirm('Clear all fields of this template?')) return;
