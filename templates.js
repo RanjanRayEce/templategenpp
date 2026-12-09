@@ -542,6 +542,12 @@ const TEMPLATES = [
 // ---------------------------------------------------------
 {
   id:'t6',
+     t6: ['date','restaurantId','restaurantName','userType','traineeName','traineeContact',
+       'trainingType','otherTrainingType','retrainingReason','trainingMode','ticketReceivedFrom',
+       'productPPU','productNPU','subProductPOS','subProductMarketplace','subProductInvoice',
+       'subProductPayroll','confirmationTemplate','startTime','endTime',
+       'trainingStatus','ownerDashboard','aiAgent','attendedBy'],
+   
   number:6,
   title:'Training Completed',
   category:'Training Completed',
@@ -595,9 +601,10 @@ const TEMPLATES = [
     {id:'trainingStatus', label:'Training status', type:'radio', options:['Completed','Incomplete'], default:'Completed'},
     {id:'ownerDashboard', label:'Owner dashboard shown', type:'radio', options:['Yes','No'], default:'No'},
     {id:'aiAgent', label:'AI Agent (Petpooja) shown', type:'radio', options:['Yes','No','Not interested','NA'],
-      showIf:v => v.ownerDashboard === 'Yes' && v.product !== 'Payroll', hint:'Mandatory if Owner Dashboard = Yes; NA for Payroll'},
+      showIf:v => v.ownerDashboard === 'Yes' && prod(v) !== 'Payroll', hint:'Mandatory if Owner Dashboard = Yes; NA for Payroll'},
     {id:'attendedBy', label:'Training attended by', type:'checkboxGroup', options:['Owner','Manager','Staff']},
-    {id:'parallelSetupDone', label:'Parallel setup done', type:'select', options:['Yes','No','NA']},
+    {id:'parallelSetupDone', label:'Parallel setup done', type:'select', options:['Yes','No','NA'],
+      showIf:v => prod(v) !== 'Payroll'},
     {id:'confirmationTemplate', label:'Product features covered — select checklist template', type:'select',
       options: CONFIRMATION_TEMPLATES.map(t => t.key),
       optionLabels: CONFIRMATION_TEMPLATES.reduce((m,t)=>Object.assign(m,{[t.key]:t.label}),{}),
@@ -641,11 +648,11 @@ const TEMPLATES = [
       fieldLine('Training End Time', fmtTime(v.endTime)),
       fieldLine('Training Status', val(v.trainingStatus,'Completed')),
       fieldLine('Owner Dashboard', val(v.ownerDashboard,'No')),
-      line(v.ownerDashboard === 'Yes', v.product === 'Payroll'
+      line(v.ownerDashboard === 'Yes', product === 'Payroll'
         ? fieldLine('AI Agent (Petpooja)', 'NA')
         : mixed(seg('AI Agent (Petpooja):', {bold:true}), ` ${val(v.aiAgent,'—')} `, hl('(mandatory if Owner Dashboard = Yes, NA for payroll)'))),
       fieldLine('Training Attended By', (v.attendedBy && v.attendedBy.length) ? v.attendedBy.join(', ') : '____________'),
-      fieldLine('Parallel Setup Done', val(v.parallelSetupDone)),
+      line(product !== 'Payroll', fieldLine('Parallel Setup Done', val(v.parallelSetupDone))),
       mixed(seg('Product Features Covered:', {bold:true, mark:'yellow'})),
       (featuresHtml && featuresPlain) ? tableLine(featuresPlain, featuresHtml) : plainLine('—'),
       line(!(featuresHtml && featuresPlain), plainLine('')),
