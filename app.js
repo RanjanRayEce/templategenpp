@@ -466,6 +466,7 @@
     previewBody.dataset.plain = plain;
     previewBody.dataset.clipboardHtml = clipboardHtml;
     updateGenerateState();
+    saveValues();
   }
 
   function fieldHasValue(field, values){
@@ -502,14 +503,22 @@
       mandatoryHint.className = 'mandatory-hint ok';
     }
   }
-
-  function selectTemplate(id){
+  
+  function selectTemplate(id, fresh){
     state.templateId = id;
-    state.values = initDefaults(currentTemplate());
-    renderMeta(currentTemplate());
+    const tpl = currentTemplate();
+    const defaults = initDefaults(tpl);
+    if(fresh) clearValues(id);
+    const saved = fresh ? null : loadValues(id);
+    state.values = saved ? Object.assign(defaults, saved) : defaults;
+    templatePicker.value = id;
+    try{ localStorage.setItem(STORE_PREFIX + 'last', id); }catch(e){}
+    try{ history.replaceState(null, '', buildTemplateUrl(id)); }catch(e){}
+    document.title = `Template ${tpl.number} · ${tpl.title} — Template Generator`;
+    renderMeta(tpl);
     renderForm();
     renderPreview();
-  }
+    }
 
   function copyToClipboard(){
     if(missingRequired().length) return;
@@ -590,18 +599,12 @@
       window.location.href = url;
     }
   }
-
-  templatePicker.addEventListener('change', e => {
-    const newId = e.target.value;
-    openTemplateInNewTab(newId);
-    templatePicker.value = state.templateId; // keep this tab exactly as it was
-  });
+  templatePicker.addEventListener('change', e => selectTemplate(e.target.value));
   copyBtn.addEventListener('click', copyToClipboard);
-  resetBtn.addEventListener('click', () => selectTemplate(state.templateId));
+  resetBtn.addEventListener('click', () => {
+    if(!confirm('Clear all fields of this template?')) return;
+    selectTemplate(state.templateId, true);
+  });
 
   populatePicker();
-  selectTemplate(templateIdFromUrl() || ALL_TEMPLATES[0].id);
-  updateClock();
-  setInterval(updateClock, 30000);
-
-})();
+  selectTemplate(templateIdFromUrl() || loadLast() || ALL_TEMPLATES[0].id);
