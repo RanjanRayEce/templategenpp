@@ -608,3 +608,7 @@ templatePicker.addEventListener('change', e => selectTemplate(e.target.value));
 
   populatePicker();
   selectTemplate(templateIdFromUrl() || loadLast() || ALL_TEMPLATES[0].id);
+    updateClock();
+  setInterval(updateClock, 30000);
+
+})();
